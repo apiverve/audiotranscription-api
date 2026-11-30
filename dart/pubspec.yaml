@@ -1,0 +1,16 @@
+name: apiverve_audiotranscription
+description: "Audio Transcription converts speech in an audio or video file into text. Upload the file or send a public URL and get the full transcript, timed segments with start and end seconds, and the spoken language, detected automatically from 99 languages or set by you. Paid plans add word-level timestamps and confidence scores. Long recordings are transcribed in windows you continue with offset."
+version: 1.2.7
+homepage: https://apiverve.com/marketplace/audiotranscription?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/audiotranscription-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
