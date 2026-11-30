@@ -1,0 +1,159 @@
+openapi: 3.0.4
+info:
+  title: Audio Transcription
+  description: >-
+    Audio Transcription converts speech in an audio or video file into text.
+    Upload the file or send a public URL and get the full transcript, timed
+    segments with start and end seconds, and the spoken language, detected
+    automatically from 99 languages or set by you. Paid plans add word-level
+    timestamps and confidence scores. Long recordings are transcribed in windows
+    you continue with offset.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/audiotranscription:
+    post:
+      summary: Audio Transcription
+      description: >-
+        Transcribe speech in an uploaded audio or video file, or a file URL,
+        into text with timed segments and the detected language
+      operationId: audiotranscription
+      parameters:
+        - name: language
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            ISO 639-1 code of the spoken language, such as en or es; detected
+            automatically when omitted
+          example: en
+        - name: offset
+          in: query
+          schema:
+            type: number
+          required: false
+          description: >-
+            Second of the file to start from, to continue a long file with the
+            nextOffset of the previous call; 0 when omitted
+          example: 0
+        - name: wordTimestamps
+          in: query
+          schema:
+            type: boolean
+          required: false
+          description: Add each word's start and end time and confidence to the segments
+          example: false
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  text: >-
+                    We choose to go to the moon in this decade and do the other
+                    things. Not because they are easy, but because they are
+                    hard. Three, two, one, zero, all engine running. Lift off.
+                    We have a lift off. 32 minutes past the hour. Lift off on
+                    Apollo 11.
+                  language: en
+                  languageProbability: 0.978
+                  duration: 20.09
+                  offset: 0
+                  processedSeconds: 20.09
+                  speechSeconds: 20.09
+                  truncated: false
+                  nextOffset: null
+                  wordCount: 49
+                  segmentCount: 4
+                  segments:
+                    - start: 0
+                      end: 4.4
+                      text: >-
+                        We choose to go to the moon in this decade and do the
+                        other things.
+                      confidence: 0.778
+                    - start: 4.4
+                      end: 7.8
+                      text: Not because they are easy, but because they are hard.
+                      confidence: 0.778
+                    - start: 7.8
+                      end: 13.6
+                      text: Three, two, one, zero, all engine running.
+                      confidence: 0.778
+                    - start: 13.6
+                      end: 20
+                      text: >-
+                        Lift off. We have a lift off. 32 minutes past the hour.
+                        Lift off on Apollo 11.
+                      confidence: 0.778
+                  billedMinutes: 1
+                  model: whisper-small
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+      requestBody:
+        required: false
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                audio:
+                  type: string
+                  format: binary
+                  description: >-
+                    File to upload (accepted: .mp3, .wav, .m4a, .aac, .flac,
+                    .ogg, .wma, .mp4, .mov, .webm, .mkv, .m4v, .avi, max 25MB)
+                  x-acceptedTypes:
+                    - .mp3
+                    - .wav
+                    - .m4a
+                    - .aac
+                    - .flac
+                    - .ogg
+                    - .wma
+                    - .mp4
+                    - .mov
+                    - .webm
+                    - .mkv
+                    - .m4v
+                    - .avi
+                  x-maxSizeMB: 25
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
+sampleRequest:
+  audio: https://www.nasa.gov/wp-content/uploads/2015/01/590325main_ringtone_kennedy_WeChoose.mp3
