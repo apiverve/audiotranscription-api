@@ -1,7 +1,7 @@
 {
     "name": "apiverve/audiotranscription",
     "description": "Audio Transcription converts speech in an audio or video file into text. Upload the file or send a public URL and get the full transcript, timed segments with start and end seconds, and the spoken language, detected automatically from 99 languages or set by you. Paid plans add word-level timestamps and confidence scores. Long recordings are transcribed in windows you continue with offset.",
-    "version": "1.2.7",
+    "version": "1.2.8",
     "type": "library",
     "license": "MIT",
     "authors": [
