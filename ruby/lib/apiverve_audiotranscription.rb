@@ -4,6 +4,6 @@ require_relative "apiverve_audiotranscription/client"
 
 module APIVerve
   module Audiotranscription
-    VERSION = "1.2.7"
+    VERSION = "1.2.8"
   end
 end
